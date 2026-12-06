@@ -67,7 +67,7 @@ export const projects = [
           'leaderboard to encourage friendly competition among users',
         ],
         technologies: ['LARAVEL', 'MySQL', 'JAVASCRIPT', 'TAILWIND'],
-        image: '/projects/familist.png',
+        image: '/projects/familist_v2.webp',
         github: 'https://github.com/faidzabdl/Familist',
       },
       {
@@ -90,7 +90,7 @@ export const projects = [
           'input data invoice with item list', 
         ],
         technologies: ['Kotlin', 'Android Studio', 'Firebase'],
-        image: '/projects/android.jpeg',
+        image: '/projects/android_v2.webp',
       },
       {
         id: 'turnbased-game',
@@ -112,7 +112,7 @@ export const projects = [
           'simple menu and UI elements', 
         ],
         technologies: ['Godot', 'GDScript'],
-        image: '/projects/turnbased.png',
+        image: '/projects/turnbased_v2.webp',
         github: 'https://github.com/faidzabdl/projek_belajar_godot',
       },
       {

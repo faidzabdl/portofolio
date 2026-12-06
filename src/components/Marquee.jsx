@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 export default function Marquee({ children, speed = 36, ariaLabel }) {
   const trackRef = useRef(null)
   const measureRef = useRef(null)
+  const copiesRef = useRef([])
   const rafRef = useRef(null)
   const pausedRef = useRef(false)
   const pointerDownRef = useRef(false)
@@ -63,6 +64,17 @@ export default function Marquee({ children, speed = 36, ariaLabel }) {
     window.addEventListener('resize', checkOverflow)
     return () => window.removeEventListener('resize', checkOverflow)
   }, [])
+
+  // The duplicate copies stay clickable (so cards past the first loop still
+  // open the modal), but are skipped by keyboard Tab navigation.
+  useEffect(() => {
+    copiesRef.current.forEach((el, i) => {
+      if (!el || i === 0) return
+      el.querySelectorAll('button, a, [tabindex]').forEach((node) =>
+        node.setAttribute('tabindex', '-1'),
+      )
+    })
+  }, [loop, children])
 
   useEffect(() => {
     const track = trackRef.current
@@ -208,9 +220,11 @@ export default function Marquee({ children, speed = 36, ariaLabel }) {
         <div
           className="marquee-copy"
           key={copyIndex}
-          ref={copyIndex === 0 ? measureRef : undefined}
+          ref={(el) => {
+            copiesRef.current[copyIndex] = el
+            if (copyIndex === 0) measureRef.current = el
+          }}
           aria-hidden={copyIndex !== 0}
-          {...(copyIndex !== 0 ? { inert: '' } : {})}
         >
           {children}
         </div>

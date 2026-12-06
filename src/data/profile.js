@@ -15,7 +15,7 @@ export const profile = {
   // the `public/` folder and point this at it, e.g. photo: '/profile.jpg'.
   // Using a path here (instead of an import) means you can swap the file
   // without touching any component code.
-  photo: '/mantap.png',
+  photo: '/mantap_v2.webp',
 
   // TODO: replace these placeholders with your real handles when you're ready.
   socials: {
