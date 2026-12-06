@@ -133,6 +133,6 @@ export const projects = [
           'movies in this year', 
         ],
         technologies: ['Next.js', 'React.js', 'Tailwind CSS', 'API'],
-        image: '/projects/imdb_clone.png',
+        image: '/projects/imdb_clone_v2.webp',
       },
 ]
